@@ -1,0 +1,97 @@
+{
+  "type": "FeatureCollection",
+  "name": "sample_lines",
+  "crs": {
+    "type": "name",
+    "properties": { "name": "urn:ogc:def:crs:EPSG::32636" }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": { "name": "clean_line", "expected_gaps": 0 },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [600000.0, 2800000.0],
+          [600000.5, 2800000.2],
+          [600001.0, 2800000.4],
+          [600001.5, 2800000.6],
+          [600002.0, 2800000.8]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "one_gap_30m", "expected_gaps": 1 },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [600100.0, 2800000.0],
+          [600100.5, 2800000.0],
+          [600101.0, 2800000.0],
+          [600131.0, 2800000.0],
+          [600131.5, 2800000.0]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "two_gaps", "expected_gaps": 2 },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [600200.0, 2800100.0],
+          [600200.4, 2800100.0],
+          [600205.4, 2800100.0],
+          [600205.8, 2800100.0],
+          [600218.8, 2800100.0]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "multipart_with_gap", "expected_gaps": 1 },
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [600300.0, 2800200.0],
+            [600300.5, 2800200.0],
+            [600301.0, 2800200.0]
+          ],
+          [
+            [600400.0, 2800200.0],
+            [600400.5, 2800200.0],
+            [600412.5, 2800200.0]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "sharp_kink", "expected_gaps": 0, "expected_kinks_5deg": 1, "note": "all segments < 1 m; vertex 1 is a ~6 deg spike (~174 deg turn)" },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [600500.0, 2800300.0],
+          [600500.6, 2800300.0],
+          [600500.1, 2800300.05],
+          [600499.6, 2800300.1]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "gentle_kink", "expected_gaps": 0, "expected_kinks_5deg": 1, "note": "nearly straight; vertex 1 bends by ~10 deg, like a slight kink on a should-be-straight line" },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [600600.0, 2800400.0],
+          [600600.5, 2800400.0],
+          [600601.0, 2800400.088],
+          [600601.5, 2800400.176]
+        ]
+      }
+    }
+  ]
+}

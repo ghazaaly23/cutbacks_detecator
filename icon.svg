@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <rect x="2" y="2" width="60" height="60" rx="10" fill="#1f6f8b"/>
+  <rect x="2" y="2" width="60" height="60" rx="10" fill="none" stroke="#13434f" stroke-width="2"/>
+  <!-- left segment of the line -->
+  <line x1="10" y1="44" x2="27" y2="30" stroke="#ecf0f1" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- right segment of the line -->
+  <line x1="37" y1="30" x2="54" y2="20" stroke="#ecf0f1" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- gap span shown as a dashed connector -->
+  <line x1="27" y1="30" x2="37" y2="30" stroke="#f1c40f" stroke-width="2" stroke-dasharray="2 2"/>
+  <!-- vertices -->
+  <circle cx="10" cy="44" r="2.6" fill="#ecf0f1"/>
+  <circle cx="54" cy="20" r="2.6" fill="#ecf0f1"/>
+  <!-- gap markers -->
+  <circle cx="27" cy="30" r="3.6" fill="#e74c3c" stroke="#ffffff" stroke-width="1"/>
+  <circle cx="37" cy="30" r="3.6" fill="#e74c3c" stroke="#ffffff" stroke-width="1"/>
+  <!-- magnifier hint -->
+  <circle cx="44" cy="46" r="8" fill="none" stroke="#ffffff" stroke-width="2.4"/>
+  <line x1="50" y1="52" x2="56" y2="58" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round"/>
+</svg>
